@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrowdSafe — Command Dashboard</title>
+  <meta name="description" content="Real-time crowd density monitoring and safety command dashboard." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Leaflet.heat -->
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: #070b16; }
+
+    /* ── Full-height layout ──────────────────────────────────────────────── */
+    .main {
+      height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      overflow: hidden;
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border-right: 1px solid rgba(0,200,255,0.12);
+    }
+
+    /* ── Map — absolute fill inside a flex-grow container ───────────────── */
+    .map-wrapper {
+      position: relative;
+      flex: 1;
+      min-height: 0;         /* critical for flex children */
+    }
+    #venue-map {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #080d18 !important;
+    }
+
+    /* ── Chart panel ─────────────────────────────────────────────────────── */
+    .chart-panel {
+      height: 160px;
+      flex-shrink: 0;
+      padding: 8px 14px 10px;
+      border-top: 1px solid rgba(0,200,255,0.12);
+      background: #0d1220;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-panel h3 {
+      font-size: 0.7rem; font-weight: 600;
+      color: #64748b; text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 4px;
+    }
+    .chart-panel canvas { flex: 1; min-height: 0; }
+
+    /* ── Sidebar ─────────────────────────────────────────────────────────── */
+    .sidebar {
+      display: flex; flex-direction: column;
+      background: #0d1220; overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ HEADER ════ -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🛡️</div>
+    <div>
+      <div class="logo-text">CrowdSafe</div>
+      <div class="logo-sub">Crowd Safety Intelligence Platform</div>
+    </div>
+  </div>
+
+  <div class="header-divider"></div>
+
+  <div class="stat-chips">
+    <div class="chip">
+      <span class="chip-label">People</span>
+      <span class="chip-value accent" id="stat-people">—</span>
+    </div>
+    <div class="chip">
+      <span class="chip-label">Hot Zone</span>
+      <span class="chip-value" id="stat-zone">—</span>
+    </div>
+    <div class="chip">
+      <span class="chip-label">Peak Risk</span>
+      <span class="chip-value ok" id="stat-risk">—</span>
+    </div>
+    <div class="chip">
+      <span class="chip-label">Avg Density</span>
+      <span class="chip-value" id="stat-density">—</span>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="conn-badge disconnected" id="conn-badge">
+      <span class="dot"></span>
+      <span class="conn-label" id="conn-label">Connecting…</span>
+    </div>
+    <div class="mode-badge" id="mode-badge">SIM</div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════ MAIN ═════ -->
+<div class="main">
+
+  <!-- Left column -->
+  <div class="left-col">
+
+    <div class="map-wrapper">
+      <div id="venue-map"></div>
+    </div>
+
+    <div class="scenario-bar">
+      <span>🎬 Active scenario:</span>
+      <span class="scenario-label" id="scenario-text">Initialising…</span>
+    </div>
+
+    <div class="chart-panel">
+      <h3>Risk Score History — All Zones</h3>
+      <canvas id="risk-chart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- Alert sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>🚨 Alert Feed</h2>
+      <span class="alert-count-badge" id="alert-count">0</span>
+    </div>
+
+    <div id="alert-feed">
+      <div class="feed-empty" id="feed-empty">
+        <div class="feed-empty-icon">✅</div>
+        <div>All zones normal</div>
+        <div style="font-size:0.7rem;margin-top:4px;color:#475569">Alerts will appear here automatically</div>
+      </div>
+    </div>
+
+    <a href="/citizen" target="_blank" class="citizen-link">
+      <span class="icon">📱</span>
+      <span>Open Citizen Alert Screen</span>
+      <span style="margin-left:auto;font-size:0.7rem;opacity:0.6">→</span>
+    </a>
+  </aside>
+
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#00c8ff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>CrowdSafe — Citizen Alert</title>
+  <meta name="description" content="Receive real-time crowd safety alerts from the venue management team." />
+
+  <link rel="manifest" href="/static/manifest.json" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/css/citizen.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <div class="citizen-header">
+    <div class="citizen-logo">
+      <div class="citizen-logo-icon">🛡️</div>
+      <div class="citizen-logo-text">CrowdSafe</div>
+    </div>
+    <div class="citizen-subtitle">Citizen Safety Alerts · नागरिक सुरक्षा अलर्ट</div>
+  </div>
+
+  <div class="status-card">
+    <div class="status-dot" id="status-dot"></div>
+    <div class="status-text">
+      <div class="label">SYSTEM STATUS</div>
+      <div class="value" id="status-label">Connecting to safety network…</div>
+    </div>
+  </div>
+
+  <div class="alert-panel" id="alert-panel">
+    <div class="no-alerts" id="no-alerts">
+      <div class="no-alerts-icon">✅</div>
+      <div><strong>All clear</strong></div>
+      <div style="font-size:0.72rem;margin-top:4px;">No alerts at this time.</div>
+      <div style="font-family:'Noto Sans Devanagari',sans-serif;font-size:0.72rem;margin-top:6px;color:#475569;">अभी कोई चेतावनी नहीं है।</div>
+    </div>
+  </div>
+
+  <div class="install-banner" id="install-banner" style="display:none;" onclick="installPWA()">
+    <span>📲 Add CrowdSafe to your home screen for instant alerts</span>
+    <button type="button">Install</button>
+  </div>
+
+  <a href="/" class="footer-link">← Back to Command Dashboard</a>
+
+</div>
+
+<script src="/static/js/citizen.js"></script>
+</body>
+</html>
